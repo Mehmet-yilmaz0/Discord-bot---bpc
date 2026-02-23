@@ -1,0 +1,1482 @@
+# Functions Documentation
+# This file is the single source of truth for all functions in the project.
+
+## DenetmenBot Class Methods
+
+### __init__
+- **File path**: `core/DenetmenBot.py`
+- **What it does**: Initializes the DenetmenBot instance with Discord intents, configuration, database, and DiscordLogger (self.logger)
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### setup_hook
+- **File path**: `core/DenetmenBot.py`
+- **What it does**: Called when bot is starting up; loads PlayerCog, AdminCog, HelpCog, MessageCog, syncs slash commands
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### on_ready
+- **File path**: `core/DenetmenBot.py`
+- **What it does**: Called when bot successfully connects to Discord; prints bot info and guild count
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### on_interaction
+- **File path**: `core/DenetmenBot.py`
+- **What it does**: Listens for every slash command; logs command name, user, and options to logger's "log" channel (if channel exists)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### on_command_error
+- **File path**: `core/DenetmenBot.py`
+- **What it does**: Global error handler for command errors, silently ignores CommandNotFound errors, prints other errors
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### run
+- **File path**: `core/DenetmenBot.py`
+- **What it does**: Starts the Discord bot using the provided token
+- **Return type**: None
+- **What is returned**: None
+
+## Standalone Functions
+
+### main
+- **File path**: `main.py`
+- **What it does**: Main entry point that loads environment variables, creates bot instance, and starts the bot with error handling
+- **Return type**: None
+- **What is returned**: None
+
+## Database Class Methods
+
+### __init__
+- **File path**: `database.py`
+- **What it does**: Initializes Database instance with database path, ensures database directory exists (no persistent connection)
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### _ensure_db_directory
+- **File path**: `database.py`
+- **What it does**: Creates database directory if it doesn't exist
+- **Return type**: None
+- **What is returned**: None
+
+### _new_connection
+- **File path**: `database.py`
+- **What it does**: Opens a new SQLite connection (internal); each execute/fetch_one/fetch_all opens and closes its own connection
+- **Return type**: sqlite3.Connection
+- **What is returned**: sqlite3.Connection object
+
+### close
+- **File path**: `database.py`
+- **What it does**: No-op (compatibility); connections are closed after each operation
+- **Return type**: None
+- **What is returned**: None
+
+### execute
+- **File path**: `database.py`
+- **What it does**: Runs query with parameters (SQL injection safe), commits, closes connection; returns object with lastrowid and rowcount
+- **Return type**: _ExecuteResult
+- **What is returned**: Object with .lastrowid and .rowcount (not a cursor)
+
+### fetch_one
+- **File path**: `database.py`
+- **What it does**: Runs query with parameters, fetches one row, closes connection
+- **Return type**: Optional[sqlite3.Row]
+- **What is returned**: sqlite3.Row object or None
+
+### fetch_all
+- **File path**: `database.py`
+- **What it does**: Runs query with parameters, fetches all rows, closes connection
+- **Return type**: list
+- **What is returned**: List of sqlite3.Row objects
+
+### create_tables
+- **File path**: `database.py`
+- **What it does**: Creates all database tables - executes CREATE TABLE statements for zanaatlar, races, classes, skills, items, characters, users, and all junction tables (character_skills, character_classes, class_skills, race_skills, item_skills)
+- **Return type**: None
+- **What is returned**: None
+
+### __enter__
+- **File path**: `database.py`
+- **What it does**: Context manager entry point for 'with' statement support
+- **Return type**: Database
+- **What is returned**: Database instance
+
+### __exit__
+- **File path**: `database.py`
+- **What it does**: Context manager exit point, closes connection
+- **Return type**: None
+- **What is returned**: None
+
+## Character Model Methods
+
+### __init__
+- **File path**: `model/character.py`
+- **What it does**: Initializes Character instance with all character attributes (zanaat field replaced with zanaat_id foreign key)
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/character.py`
+- **What it does**: Returns SQL CREATE TABLE statement for characters table with zanaat_id foreign key
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/character.py`
+- **What it does**: Converts Character instance to dictionary representation (zanaat_id instead of zanaat)
+- **Return type**: dict
+- **What is returned**: Dictionary containing all character attributes with zanaat_id
+
+### from_dict
+- **File path**: `model/character.py`
+- **What it does**: Creates Character instance from dictionary data (zanaat_id instead of zanaat)
+- **Return type**: Character
+- **What is returned**: Character instance
+
+## Class Model Methods
+
+### __init__
+- **File path**: `model/class.py`
+- **What it does**: Initializes Class instance with id, name, and description
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/class.py`
+- **What it does**: Returns SQL CREATE TABLE statement for classes table
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/class.py`
+- **What it does**: Converts Class instance to dictionary representation
+- **Return type**: dict
+- **What is returned**: Dictionary containing all class attributes
+
+### from_dict
+- **File path**: `model/class.py`
+- **What it does**: Creates Class instance from dictionary data
+- **Return type**: Class
+- **What is returned**: Class instance
+
+## Race Model Methods
+
+### __init__
+- **File path**: `model/race.py`
+- **What it does**: Initializes Race instance with id, name, description, and base stat fields (base_güc, base_hız, base_dayanıklılık, base_mana_deposu, base_zeka, base_büyü_gücü, base_şans)
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/race.py`
+- **What it does**: Returns SQL CREATE TABLE statement for races table with base stat fields
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/race.py`
+- **What it does**: Converts Race instance to dictionary representation including base stat fields
+- **Return type**: dict
+- **What is returned**: Dictionary containing all race attributes including base stats
+
+### from_dict
+- **File path**: `model/race.py`
+- **What it does**: Creates Race instance from dictionary data including base stat fields
+- **Return type**: Race
+- **What is returned**: Race instance
+
+## Item Model Methods
+
+### __init__
+- **File path**: `model/item.py`
+- **What it does**: Initializes Item instance with id, name, and description
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/item.py`
+- **What it does**: Returns SQL CREATE TABLE statement for items table
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/item.py`
+- **What it does**: Converts Item instance to dictionary representation
+- **Return type**: dict
+- **What is returned**: Dictionary containing all item attributes
+
+### from_dict
+- **File path**: `model/item.py`
+- **What it does**: Creates Item instance from dictionary data
+- **Return type**: Item
+- **What is returned**: Item instance
+
+## User Model Methods
+
+### __init__
+- **File path**: `model/user.py`
+- **What it does**: Initializes User instance with user_id, user_discord_id, and user_character_id
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/user.py`
+- **What it does**: Returns SQL CREATE TABLE statement for users table
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/user.py`
+- **What it does**: Converts User instance to dictionary representation
+- **Return type**: dict
+- **What is returned**: Dictionary containing all user attributes
+
+### from_dict
+- **File path**: `model/user.py`
+- **What it does**: Creates User instance from dictionary data
+- **Return type**: User
+- **What is returned**: User instance
+
+## Skill Model Methods
+
+### __init__
+- **File path**: `model/skill.py`
+- **What it does**: Initializes Skill instance with id, name, description, min_version, max_version, and xp
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/skill.py`
+- **What it does**: Returns SQL CREATE TABLE statement for skills table
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/skill.py`
+- **What it does**: Converts Skill instance to dictionary representation
+- **Return type**: dict
+- **What is returned**: Dictionary containing all skill attributes
+
+### from_dict
+- **File path**: `model/skill.py`
+- **What it does**: Creates Skill instance from dictionary data
+- **Return type**: Skill
+- **What is returned**: Skill instance
+
+## CharacterSkill Junction Table Methods
+
+### __init__
+- **File path**: `model/character_skill.py`
+- **What it does**: Initializes CharacterSkill instance with character_id and skill_id
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/character_skill.py`
+- **What it does**: Returns SQL CREATE TABLE statement for character_skills table with composite primary key
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/character_skill.py`
+- **What it does**: Converts CharacterSkill instance to dictionary representation
+- **Return type**: dict
+- **What is returned**: Dictionary containing character_id and skill_id
+
+### from_dict
+- **File path**: `model/character_skill.py`
+- **What it does**: Creates CharacterSkill instance from dictionary data
+- **Return type**: CharacterSkill
+- **What is returned**: CharacterSkill instance
+
+## CharacterEnvanter Model Methods
+
+### __init__
+- **File path**: `model/character_envanter.py`
+- **What it does**: Initializes CharacterEnvanter instance with character_id, item_id, quantity
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/character_envanter.py`
+- **What it does**: Returns SQL CREATE TABLE statement for character_envanter table (character_id, item_id, quantity, composite primary key)
+- **Return type**: str
+- **What is returned**: SQL string
+
+### to_dict
+- **File path**: `model/character_envanter.py`
+- **What it does**: Converts instance to dictionary with character_id, item_id, quantity
+- **Return type**: dict
+- **What is returned**: Dictionary
+
+### from_dict
+- **File path**: `model/character_envanter.py`
+- **What it does**: Creates CharacterEnvanter instance from dictionary data
+- **Return type**: CharacterEnvanter
+- **What is returned**: CharacterEnvanter instance
+
+## CharacterEnvanterController Class Methods
+
+### __init__
+- **File path**: `controller/characterEnvanterController.py`
+- **What it does**: Initializes controller with database instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_inventory_by_character_id
+- **File path**: `controller/characterEnvanterController.py`
+- **What it does**: Returns list of {item_id, quantity} for the given character_id from character_envanter table
+- **Return type**: List[dict]
+- **What is returned**: List of dicts with item_id and quantity
+
+### use_item
+- **File path**: `controller/characterEnvanterController.py`
+- **What it does**: Consumes one of the item from character's inventory (decrements quantity or deletes row if quantity was 1)
+- **Return type**: bool
+- **What is returned**: True if item was found and used, False otherwise
+
+### add_item
+- **File path**: `controller/characterEnvanterController.py`
+- **What it does**: Adds quantity of item to character's inventory; if row exists increments quantity, else inserts new row
+- **Return type**: bool
+- **What is returned**: True on success
+
+### remove_item
+- **File path**: `controller/characterEnvanterController.py`
+- **What it does**: Removes amount of item from character's inventory (admin); deletes row if quantity <= amount, else decrements
+- **Return type**: bool
+- **What is returned**: True if item was present and removed, False if not in inventory or insufficient quantity
+
+## CharacterClass Junction Table Methods
+
+### __init__
+- **File path**: `model/character_class.py`
+- **What it does**: Initializes CharacterClass instance with character_id and class_id
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/character_class.py`
+- **What it does**: Returns SQL CREATE TABLE statement for character_classes table with composite primary key
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/character_class.py`
+- **What it does**: Converts CharacterClass instance to dictionary representation
+- **Return type**: dict
+- **What is returned**: Dictionary containing character_id and class_id
+
+### from_dict
+- **File path**: `model/character_class.py`
+- **What it does**: Creates CharacterClass instance from dictionary data
+- **Return type**: CharacterClass
+- **What is returned**: CharacterClass instance
+
+## ClassSkill Junction Table Methods
+
+### __init__
+- **File path**: `model/class_skill.py`
+- **What it does**: Initializes ClassSkill instance with class_id and skill_id
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/class_skill.py`
+- **What it does**: Returns SQL CREATE TABLE statement for class_skills table with composite primary key
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/class_skill.py`
+- **What it does**: Converts ClassSkill instance to dictionary representation
+- **Return type**: dict
+- **What is returned**: Dictionary containing class_id and skill_id
+
+### from_dict
+- **File path**: `model/class_skill.py`
+- **What it does**: Creates ClassSkill instance from dictionary data
+- **Return type**: ClassSkill
+- **What is returned**: ClassSkill instance
+
+## RaceSkill Junction Table Methods
+
+### __init__
+- **File path**: `model/race_skill.py`
+- **What it does**: Initializes RaceSkill instance with race_id, skill_id, and optional blocked_skill_id
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/race_skill.py`
+- **What it does**: Returns SQL CREATE TABLE statement for race_skills table with composite primary key and blocked_skill_id field
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/race_skill.py`
+- **What it does**: Converts RaceSkill instance to dictionary representation
+- **Return type**: dict
+- **What is returned**: Dictionary containing race_id, skill_id, and blocked_skill_id
+
+### from_dict
+- **File path**: `model/race_skill.py`
+- **What it does**: Creates RaceSkill instance from dictionary data
+- **Return type**: RaceSkill
+- **What is returned**: RaceSkill instance
+
+## ItemSkill Junction Table Methods
+
+### __init__
+- **File path**: `model/item_skill.py`
+- **What it does**: Initializes ItemSkill instance with item_id and skill_id
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/item_skill.py`
+- **What it does**: Returns SQL CREATE TABLE statement for item_skills table with composite primary key
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/item_skill.py`
+- **What it does**: Converts ItemSkill instance to dictionary representation
+- **Return type**: dict
+- **What is returned**: Dictionary containing item_id and skill_id
+
+### from_dict
+- **File path**: `model/item_skill.py`
+- **What it does**: Creates ItemSkill instance from dictionary data
+- **Return type**: ItemSkill
+- **What is returned**: ItemSkill instance
+
+## DiscordLogger Class Methods
+
+### __init__
+- **File path**: `tools/logger.py`
+- **What it does**: Initializes DiscordLogger instance with bot instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### start
+- **File path**: `tools/logger.py`
+- **What it does**: Initializes logger by creating "Denetmen" category and "log" + "bot komut" channels if they don't exist; only ADMIN_ROLE_ID can read. Called when initdb runs.
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### _admin_overwrites
+- **File path**: `tools/logger.py`
+- **What it does**: Returns permission overwrites dict so only ADMIN_ROLE_ID and bot can read/send in Denetmen category and channels
+- **Return type**: dict
+- **What is returned**: Dict of PermissionOverwrite for default_role, guild.me, and admin role
+
+### _get_log_channel
+- **File path**: `tools/logger.py`
+- **What it does**: Gets or finds the "log" channel in the guild by Denetmen category and channel name
+- **Return type**: Optional[discord.TextChannel]
+- **What is returned**: discord.TextChannel object or None if not found
+
+### _get_bot_komut_channel
+- **File path**: `tools/logger.py`
+- **What it does**: Gets or finds the "bot komut" channel in the guild for command usage logs
+- **Return type**: Optional[discord.TextChannel]
+- **What is returned**: discord.TextChannel object or None if not found
+
+### _get_color
+- **File path**: `tools/logger.py`
+- **What it does**: Returns Discord color code for given log level
+- **Return type**: int
+- **What is returned**: Discord color code integer
+
+### _get_emoji
+- **File path**: `tools/logger.py`
+- **What it does**: Returns emoji string for given log level
+- **Return type**: str
+- **What is returned**: Emoji string
+
+### log
+- **File path**: `tools/logger.py`
+- **What it does**: Sends log message to "log" channel with specified level (creates embed with emoji, color, and timestamp)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### log_command
+- **File path**: `tools/logger.py`
+- **What it does**: Sends slash command usage to "log" channel (LOG_CHANNEL_NAME) (command name, user mention, optional detail)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### info
+- **File path**: `tools/logger.py`
+- **What it does**: Sends info level log message to Discord channel
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### warning
+- **File path**: `tools/logger.py`
+- **What it does**: Sends warning level log message to Discord channel
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### error
+- **File path**: `tools/logger.py`
+- **What it does**: Sends error level log message to Discord channel
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### debug
+- **File path**: `tools/logger.py`
+- **What it does**: Sends debug level log message to Discord channel
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### success
+- **File path**: `tools/logger.py`
+- **What it does**: Sends success level log message to Discord channel
+- **Return type**: None (async function)
+- **What is returned**: None
+
+## DiscordMessenger Class Methods
+
+### __init__
+- **File path**: `system/discordSystem.py`
+- **What it does**: Initializes DiscordMessenger instance with bot instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### send_message
+- **File path**: `system/discordSystem.py`
+- **What it does**: Sends a message to Discord channel with optional content, embed, and delete_after
+- **Return type**: discord.Message (async function)
+- **What is returned**: discord.Message object
+
+### reply
+- **File path**: `system/discordSystem.py`
+- **What it does**: Replies to a message with optional content, embed, and mention_author option
+- **Return type**: discord.Message (async function)
+- **What is returned**: discord.Message object
+
+### edit_message
+- **File path**: `system/discordSystem.py`
+- **What it does**: Edits an existing message with new content or embed
+- **Return type**: discord.Message (async function)
+- **What is returned**: discord.Message object
+
+### send_dm
+- **File path**: `system/discordSystem.py`
+- **What it does**: Sends a direct message to a user with optional content and embed
+- **Return type**: discord.Message (async function)
+- **What is returned**: discord.Message object
+
+### delete_message
+- **File path**: `system/discordSystem.py`
+- **What it does**: Deletes a Discord message
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_reaction
+- **File path**: `system/discordSystem.py`
+- **What it does**: Adds a reaction (emoji) to a message
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### send_ephemeral_response
+- **File path**: `system/discordSystem.py`
+- **What it does**: Sends ephemeral response message (only visible to user who triggered interaction)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### send_ephemeral_followup
+- **File path**: `system/discordSystem.py`
+- **What it does**: Sends ephemeral follow-up message after interaction response
+- **Return type**: discord.WebhookMessage (async function)
+- **What is returned**: discord.WebhookMessage object
+
+### create_embed
+- **File path**: `system/discordSystem.py`
+- **What it does**: Creates a Discord embed with optional title, description, color, fields, footer, thumbnail, and image
+- **Return type**: discord.Embed
+- **What is returned**: discord.Embed object
+
+### create_form_embed
+- **File path**: `system/discordSystem.py`
+- **What it does**: Creates a form/table embed with fields for displaying structured data
+- **Return type**: discord.Embed
+- **What is returned**: discord.Embed object
+
+### collect_dynamic_input
+- **File path**: `system/discordSystem.py`
+- **What it does**: Collects dynamic input via Discord modal - takes field_names list and returns dict with collected values, supports custom labels, placeholders, required flags, defaults, and max lengths
+- **Return type**: Optional[Dict[str, str]] (async function)
+- **What is returned**: Dictionary with field names as keys and input values as strings, or None if cancelled
+
+### send_error
+- **File path**: `system/discordSystem.py`
+- **What it does**: Sends an error message embed with red color
+- **Return type**: discord.Message (async function)
+- **What is returned**: discord.Message object
+
+### send_success
+- **File path**: `system/discordSystem.py`
+- **What it does**: Sends a success message embed with green color
+- **Return type**: discord.Message (async function)
+- **What is returned**: discord.Message object
+
+### send_warning
+- **File path**: `system/discordSystem.py`
+- **What it does**: Sends a warning message embed with orange color
+- **Return type**: discord.Message (async function)
+- **What is returned**: discord.Message object
+
+### send_info
+- **File path**: `system/discordSystem.py`
+- **What it does**: Sends an info message embed with blue color
+- **Return type**: discord.Message (async function)
+- **What is returned**: discord.Message object
+
+### find_role_by_name
+- **File path**: `system/discordSystem.py`
+- **What it does**: Find a role in guild by name (case-insensitive) - searches through guild.roles list
+- **Return type**: Optional[discord.Role]
+- **What is returned**: Role object or None if not found
+
+### change_user_nickname
+- **File path**: `system/discordSystem.py`
+- **What it does**: Change user's nickname in the guild using member.edit(nick=nickname)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_role_to_member
+- **File path**: `system/discordSystem.py`
+- **What it does**: Add a role to a member using member.add_roles(role)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### parse_user_mention
+- **File path**: `system/discordSystem.py`
+- **What it does**: Parse Discord mention string and return Member object - supports <@123456789>, <@!123456789> formats, direct ID, or username/display_name lookup
+- **Return type**: Optional[discord.Member]
+- **What is returned**: Member object or None if not found
+
+### find_member_by_name
+- **File path**: `system/discordSystem.py`
+- **What it does**: Find a member in guild by name (case-insensitive) - checks member.name, member.display_name, and member.global_name
+- **Return type**: Optional[discord.Member] (async function)
+- **What is returned**: Member object or None if not found
+
+## Zanaat Model Methods
+
+### __init__
+- **File path**: `model/zanaat.py`
+- **What it does**: Initializes Zanaat instance with id and name
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_create_table_sql
+- **File path**: `model/zanaat.py`
+- **What it does**: Returns SQL CREATE TABLE statement for zanaatlar table
+- **Return type**: str
+- **What is returned**: SQL CREATE TABLE statement string
+
+### to_dict
+- **File path**: `model/zanaat.py`
+- **What it does**: Converts Zanaat instance to dictionary representation
+- **Return type**: dict
+- **What is returned**: Dictionary containing all zanaat attributes
+
+### from_dict
+- **File path**: `model/zanaat.py`
+- **What it does**: Creates Zanaat instance from dictionary data
+- **Return type**: Zanaat
+- **What is returned**: Zanaat instance
+
+## ZanaatController Class Methods
+
+### __init__
+- **File path**: `controller/zanaatController.py`
+- **What it does**: Initializes ZanaatController instance with database instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_zanaat_id_by_name
+- **File path**: `controller/zanaatController.py`
+- **What it does**: Get zanaat ID by name (case-insensitive) - executes SQL query with LOWER() function for case-insensitive comparison
+- **Return type**: Optional[int]
+- **What is returned**: Zanaat ID or None if not found
+
+## RaceController Class Methods
+
+### __init__
+- **File path**: `controller/raceController.py`
+- **What it does**: Initializes RaceController instance with database instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_race_id_by_name
+- **File path**: `controller/raceController.py`
+- **What it does**: Get race ID by name (case-insensitive) - executes SQL query with LOWER() function for case-insensitive comparison
+- **Return type**: Optional[int]
+- **What is returned**: Race ID or None if not found
+
+### get_race_by_id
+- **File path**: `controller/raceController.py`
+- **What it does**: Get race by ID - executes SELECT query and creates Race instance using Race.from_dict()
+- **Return type**: Optional[Race]
+- **What is returned**: Race instance or None if not found
+
+## CharacterController Class Methods
+
+### __init__
+- **File path**: `controller/characterController.py`
+- **What it does**: Initializes CharacterController instance with database instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### create_character
+- **File path**: `controller/characterController.py`
+- **What it does**: Create a new character and save to database - executes INSERT query, retrieves created character using cursor.lastrowid
+- **Return type**: Character
+- **What is returned**: Created character instance
+
+## PlayerSystem Class Methods
+
+### __init__
+- **File path**: `system/playerSystem.py`
+- **What it does**: Initializes PlayerSystem instance with bot and database instances
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### characterRegister
+- **File path**: `system/playerSystem.py`
+- **What it does**: Character registration command - collects character information via dynamic input, validates race and zanaat, creates character in database, links Discord user to character in users table (when member found by user_name), assigns roles and nickname
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_my_character
+- **File path**: `system/playerSystem.py`
+- **What it does**: Finds the invoking user's character by Discord ID via users table, then shows character details (name, description, race, class, zanaat, skills, current_xp, total_xp, stats) in an embed
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_inventory
+- **File path**: `system/playerSystem.py`
+- **What it does**: Finds the invoking user's character by Discord ID, then lists items from character_envanter for that character (item name and quantity per row), shows in an embed
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_skill_tree
+- **File path**: `system/playerSystem.py`
+- **What it does**: Shows the invoking user's character skill tree: skills from character_skills first, then from race_skills (character's race), then from class_skills (character's class), each skill listed only once; displays as a single numbered table in an embed
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### use_item
+- **File path**: `system/playerSystem.py`
+- **What it does**: Uses one instance of an item from the invoking user's character inventory; item_identifier is name or ID; if in inventory removes one and sends success, else sends error
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### unlock_skill
+- **File path**: `system/playerSystem.py`
+- **What it does**: Unlocks a skill for the invoking user's character; checks skill XP > 0, character current_xp >= skill xp, skill not already in character_skills, skill in character's tree (race or class), and any blocked_skill must be present in character; on success adds skill to character_skills
+- **Return type**: None (async function)
+- **What is returned**: None
+
+## PlayerCog Class Methods
+
+### __init__
+- **File path**: `cogs/playerCog.py`
+- **What it does**: Initializes PlayerCog instance with bot and database instances, creates PlayerSystem instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### character_register
+- **File path**: `cogs/playerCog.py`
+- **What it does**: Slash command handler for character registration - calls PlayerSystem.characterRegister()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_my_character
+- **File path**: `cogs/playerCog.py`
+- **What it does**: Slash command handler for showing the user's registered character - calls PlayerSystem.show_my_character()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_inventory
+- **File path**: `cogs/playerCog.py`
+- **What it does**: Slash command handler for showing the user's character inventory - calls PlayerSystem.show_inventory()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_skill_tree
+- **File path**: `cogs/playerCog.py`
+- **What it does**: Slash command handler for skill tree - calls PlayerSystem.show_skill_tree()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### item_use
+- **File path**: `cogs/playerCog.py`
+- **What it does**: Slash command handler for using an item - calls PlayerSystem.use_item(interaction, item)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### unlock_skill
+- **File path**: `cogs/playerCog.py`
+- **What it does**: Slash command handler for unlocking a skill - calls PlayerSystem.unlock_skill(interaction, skill)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### setup
+- **File path**: `cogs/playerCog.py`
+- **What it does**: Setup function for loading the cog - adds PlayerCog to bot
+- **Return type**: None (async function)
+- **What is returned**: None
+
+## HelpCog Class Methods
+
+### __init__
+- **File path**: `cogs/helpCog.py`
+- **What it does**: Initializes HelpCog instance with bot and database instances, creates DiscordMessenger instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### help_command
+- **File path**: `cogs/helpCog.py`
+- **What it does**: Slash command handler for /help - builds embed with categorized command list (Oyuncu, Admin: Veritabanı, Irk, Sınıf, Skill, Eşya, Zanaat, Karakter & Kullanıcı) and sends ephemeral response
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### setup
+- **File path**: `cogs/helpCog.py`
+- **What it does**: Setup function for loading the cog - adds HelpCog to bot
+- **Return type**: None (async function)
+- **What is returned**: None
+
+## MessageSystem Class Methods
+
+### __init__
+- **File path**: `system/messageSystem.py`
+- **What it does**: Initializes MessageSystem with bot and database instances
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### handle
+- **File path**: `system/messageSystem.py`
+- **What it does**: Handles incoming messages; if content is "naber", sends NABER_VIP_MESSAGE for config NABER_VIP_USER_ID, else random from NABER_DEFAULT_MESSAGES
+- **Return type**: None (async function)
+- **What is returned**: None
+
+## MessageCog Class Methods
+
+### __init__
+- **File path**: `cogs/messageCog.py`
+- **What it does**: Initializes MessageCog with bot and database, creates MessageSystem instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### on_message
+- **File path**: `cogs/messageCog.py`
+- **What it does**: Cog listener; on every message calls MessageSystem.handle(message)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### setup
+- **File path**: `cogs/messageCog.py`
+- **What it does**: Setup function for loading the cog - adds MessageCog to bot
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### create_race
+- **File path**: `controller/raceController.py`
+- **What it does**: Create a new race in database - executes INSERT query with race data (name, description, base stats), retrieves created race using cursor.lastrowid
+- **Return type**: Optional[Race]
+- **What is returned**: Created Race instance or None if failed
+
+### delete_race
+- **File path**: `controller/raceController.py`
+- **What it does**: Delete a race by ID - executes DELETE query
+- **Return type**: bool
+- **What is returned**: True if deleted successfully, False otherwise
+
+## ClassController Class Methods
+
+### __init__
+- **File path**: `controller/classController.py`
+- **What it does**: Initializes ClassController instance with database instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_class_id_by_name
+- **File path**: `controller/classController.py`
+- **What it does**: Get class ID by name (case-insensitive) - executes SQL query with LOWER() function for case-insensitive comparison
+- **Return type**: Optional[int]
+- **What is returned**: Class ID or None if not found
+
+### get_class_by_id
+- **File path**: `controller/classController.py`
+- **What it does**: Get class by ID - executes SELECT query and creates Class instance using Class.from_dict()
+- **Return type**: Optional[Class]
+- **What is returned**: Class instance or None if not found
+
+### create_class
+- **File path**: `controller/classController.py`
+- **What it does**: Create a new class in database - executes INSERT query with class data (name, description), retrieves created class using cursor.lastrowid
+- **Return type**: Optional[Class]
+- **What is returned**: Created Class instance or None if failed
+
+### delete_class
+- **File path**: `controller/classController.py`
+- **What it does**: Delete a class by ID - executes DELETE query
+- **Return type**: bool
+- **What is returned**: True if deleted successfully, False otherwise
+
+## SkillController Class Methods
+
+### __init__
+- **File path**: `controller/skillcontroller.py`
+- **What it does**: Initializes SkillController instance with database instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_skill_id_by_name
+- **File path**: `controller/skillcontroller.py`
+- **What it does**: Get skill ID by name (case-insensitive) - executes SQL query with LOWER() function for case-insensitive comparison
+- **Return type**: Optional[int]
+- **What is returned**: Skill ID or None if not found
+
+### get_skill_by_id
+- **File path**: `controller/skillcontroller.py`
+- **What it does**: Get skill by ID - executes SELECT query and creates Skill instance using Skill.from_dict()
+- **Return type**: Optional[Skill]
+- **What is returned**: Skill instance or None if not found
+
+### create_skill
+- **File path**: `controller/skillcontroller.py`
+- **What it does**: Create a new skill in database - executes INSERT query with skill data (name, description, min_version, max_version, xp), retrieves created skill using cursor.lastrowid
+- **Return type**: Optional[Skill]
+- **What is returned**: Created Skill instance or None if failed
+
+### delete_skill
+- **File path**: `controller/skillcontroller.py`
+- **What it does**: Delete a skill by ID - executes DELETE query
+- **Return type**: bool
+- **What is returned**: True if deleted successfully, False otherwise
+
+## ItemController Class Methods
+
+### __init__
+- **File path**: `controller/itemController.py`
+- **What it does**: Initializes ItemController instance with database instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### get_item_id_by_name
+- **File path**: `controller/itemController.py`
+- **What it does**: Get item ID by name (case-insensitive) - executes SQL query with LOWER() function for case-insensitive comparison
+- **Return type**: Optional[int]
+- **What is returned**: Item ID or None if not found
+
+### get_item_by_id
+- **File path**: `controller/itemController.py`
+- **What it does**: Get item by ID - executes SELECT query and creates Item instance using Item.from_dict()
+- **Return type**: Optional[Item]
+- **What is returned**: Item instance or None if not found
+
+### create_item
+- **File path**: `controller/itemController.py`
+- **What it does**: Create a new item in database - executes INSERT query with item data (name, description), retrieves created item using cursor.lastrowid
+- **Return type**: Optional[Item]
+- **What is returned**: Created Item instance or None if failed
+
+### delete_item
+- **File path**: `controller/itemController.py`
+- **What it does**: Delete an item by ID - executes DELETE query
+- **Return type**: bool
+- **What is returned**: True if deleted successfully, False otherwise
+
+### get_zanaat_by_id
+- **File path**: `controller/zanaatController.py`
+- **What it does**: Get zanaat by ID - executes SELECT query and creates Zanaat instance using Zanaat.from_dict()
+- **Return type**: Optional[Zanaat]
+- **What is returned**: Zanaat instance or None if not found
+
+### create_zanaat
+- **File path**: `controller/zanaatController.py`
+- **What it does**: Create a new zanaat in database - executes INSERT query with zanaat data (name), retrieves created zanaat using cursor.lastrowid
+- **Return type**: Optional[Zanaat]
+- **What is returned**: Created Zanaat instance or None if failed
+
+### delete_zanaat
+- **File path**: `controller/zanaatController.py`
+- **What it does**: Delete a zanaat by ID - executes DELETE query
+- **Return type**: bool
+- **What is returned**: True if deleted successfully, False otherwise
+
+## AdminSystem Class Methods
+
+### __init__
+- **File path**: `system/adminSystem.py`
+- **What it does**: Initializes AdminSystem instance with bot and database instances, creates controller instances (RaceController, ClassController, SkillController, ItemController, ZanaatController) and DiscordMessenger
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### is_admin
+- **File path**: `system/adminSystem.py`
+- **What it does**: Check if member has admin permissions - checks if member has administrator permission or has admin role (ADMIN_ROLE_ID)
+- **Return type**: bool
+- **What is returned**: True if admin, False otherwise
+
+### init_database
+- **File path**: `system/adminSystem.py`
+- **What it does**: Initialize database tables (Admin only) - calls db.create_tables(); then creates "Denetmen" category and "log" + "bot komut" channels (only ADMIN_ROLE_ID can read) via bot.logger.start(guild), and logs success to log channel
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_race
+- **File path**: `system/adminSystem.py`
+- **What it does**: Add a new race (Admin only) - collects race information via dynamic input (name, description, base stats), validates stat values, creates race using RaceController.create_race()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_race
+- **File path**: `system/adminSystem.py`
+- **What it does**: Remove a race (Admin only) - collects race identifier (name or ID), finds race ID, deletes race using RaceController.delete_race()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_class
+- **File path**: `system/adminSystem.py`
+- **What it does**: Add a new class (Admin only) - collects class information via dynamic input (name, description), creates class using ClassController.create_class()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_class
+- **File path**: `system/adminSystem.py`
+- **What it does**: Remove a class (Admin only) - collects class identifier (name or ID), finds class ID, deletes class using ClassController.delete_class()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_skill
+- **File path**: `system/adminSystem.py`
+- **What it does**: Add a new skill (Admin only) - collects skill information via dynamic input (name, description, min_version, max_version, xp), validates xp value, creates skill using SkillController.create_skill()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_skill
+- **File path**: `system/adminSystem.py`
+- **What it does**: Remove a skill (Admin only) - collects skill identifier (name or ID), finds skill ID, deletes skill using SkillController.delete_skill()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_item
+- **File path**: `system/adminSystem.py`
+- **What it does**: Add a new item (Admin only) - collects item information via dynamic input (name, description), creates item using ItemController.create_item()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_item
+- **File path**: `system/adminSystem.py`
+- **What it does**: Remove an item (Admin only) - collects item identifier (name or ID), finds item ID, deletes item using ItemController.delete_item()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_zanaat
+- **File path**: `system/adminSystem.py`
+- **What it does**: Add a new zanaat (Admin only) - collects zanaat information via dynamic input (name), creates zanaat using ZanaatController.create_zanaat()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_zanaat
+- **File path**: `system/adminSystem.py`
+- **What it does**: Remove a zanaat (Admin only) - collects zanaat identifier (name or ID), finds zanaat ID, deletes zanaat using ZanaatController.delete_zanaat()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+## AdminCog Class Methods
+
+### __init__
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Initializes AdminCog instance with bot and database instances, creates AdminSystem instance
+- **Return type**: None
+- **What is returned**: None (constructor)
+
+### init_db
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for database initialization - calls AdminSystem.init_database()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_race
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for adding a race - calls AdminSystem.add_race()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_race
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for removing a race - calls AdminSystem.remove_race()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_class
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for adding a class - calls AdminSystem.add_class()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_class
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for removing a class - calls AdminSystem.remove_class()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_skill
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for adding a skill - calls AdminSystem.add_skill()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_skill
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for removing a skill - calls AdminSystem.remove_skill()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_item
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for adding an item - calls AdminSystem.add_item()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_item
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for removing an item - calls AdminSystem.remove_item()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_zanaat
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for adding a zanaat - calls AdminSystem.add_zanaat()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_zanaat
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for removing a zanaat - calls AdminSystem.remove_zanaat()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_skill_to_race
+- **File path**: `controller/raceController.py`
+- **What it does**: Add a skill to a race - executes INSERT query into race_skills table with race_id, skill_id, and optional blocked_skill_id
+- **Return type**: bool
+- **What is returned**: True if added successfully, False otherwise
+
+### remove_skill_from_race
+- **File path**: `controller/raceController.py`
+- **What it does**: Remove a skill from a race - executes DELETE query from race_skills table
+- **Return type**: bool
+- **What is returned**: True if removed successfully, False otherwise
+
+### add_race_skill
+- **File path**: `system/adminSystem.py`
+- **What it does**: Add a skill to a race (Admin only) - collects race and skill identifiers (name or ID), optional blocked skill identifier, finds IDs, adds skill to race using RaceController.add_skill_to_race()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_race_skill
+- **File path**: `system/adminSystem.py`
+- **What it does**: Remove a skill from a race (Admin only) - collects race and skill identifiers (name or ID), finds IDs, removes skill from race using RaceController.remove_skill_from_race()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### add_race_skill
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for adding a skill to a race - calls AdminSystem.add_race_skill()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### remove_race_skill
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for removing a skill from a race - calls AdminSystem.remove_race_skill()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### get_all_items
+- **File path**: `controller/itemController.py`
+- **What it does**: Get all items with id and name - executes SELECT query to fetch all items ordered by id
+- **Return type**: list
+- **What is returned**: List of dicts with 'id' and 'name' keys
+
+### get_all_races
+- **File path**: `controller/raceController.py`
+- **What it does**: Get all races with id and name - executes SELECT query to fetch all races ordered by id
+- **Return type**: list
+- **What is returned**: List of dicts with 'id' and 'name' keys
+
+### get_all_classes
+- **File path**: `controller/classController.py`
+- **What it does**: Get all classes with id and name - executes SELECT query to fetch all classes ordered by id
+- **Return type**: list
+- **What is returned**: List of dicts with 'id' and 'name' keys
+
+### get_all_skills
+- **File path**: `controller/skillcontroller.py`
+- **What it does**: Get all skills with id and name - executes SELECT query to fetch all skills ordered by id
+- **Return type**: list
+- **What is returned**: List of dicts with 'id' and 'name' keys
+
+### get_all_zanaatlar
+- **File path**: `controller/zanaatController.py`
+- **What it does**: Get all zanaatlar with id and name - executes SELECT query to fetch all zanaatlar ordered by id
+- **Return type**: list
+- **What is returned**: List of dicts with 'id' and 'name' keys
+
+### get_all_characters
+- **File path**: `controller/characterController.py`
+- **What it does**: Get all characters with id, name, and total_xp - executes SELECT query to fetch all characters ordered by total_xp descending
+- **Return type**: list
+- **What is returned**: List of dicts with 'id', 'name', and 'total_xp' keys
+
+### get_all_users
+- **File path**: `controller/userController.py`
+- **What it does**: Get all users with id, discord_id, and character_id - executes SELECT query to fetch all users ordered by user_id
+- **Return type**: list
+- **What is returned**: List of dicts with 'id' (user_id), 'discord_id', and 'character_id' keys
+
+### list_items
+- **File path**: `system/adminSystem.py`
+- **What it does**: List all items (Admin only) - gets all items from ItemController, creates embed with item list (ID and name)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_races
+- **File path**: `system/adminSystem.py`
+- **What it does**: List all races (Admin only) - gets all races from RaceController, creates embed with race list (ID and name)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_classes
+- **File path**: `system/adminSystem.py`
+- **What it does**: List all classes (Admin only) - gets all classes from ClassController, creates embed with class list (ID and name)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_skills
+- **File path**: `system/adminSystem.py`
+- **What it does**: List all skills (Admin only) - gets all skills from SkillController, creates embed with skill list (ID and name)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_zanaatlar
+- **File path**: `system/adminSystem.py`
+- **What it does**: List all zanaatlar (Admin only) - gets all zanaatlar from ZanaatController, creates embed with zanaat list (ID and name)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_characters
+- **File path**: `system/adminSystem.py`
+- **What it does**: List all characters (Admin only) - gets all characters from CharacterController, creates embed with character list (ID and name)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_users
+- **File path**: `system/adminSystem.py`
+- **What it does**: List all users (Admin only) - gets all users from UserController, creates embed with user list (ID, discord_id, character_id)
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_items
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for listing all items - calls AdminSystem.list_items()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_races
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for listing all races - calls AdminSystem.list_races()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_classes
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for listing all classes - calls AdminSystem.list_classes()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_skills
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for listing all skills - calls AdminSystem.list_skills()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_zanaatlar
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for listing all zanaatlar - calls AdminSystem.list_zanaatlar()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_characters
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for listing all characters - calls AdminSystem.list_characters()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### list_users
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for listing all users - calls AdminSystem.list_users()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_item
+- **File path**: `system/adminSystem.py`
+- **What it does**: Show item details by name or ID (Admin only) - collects item identifier via dynamic input, finds item ID, gets item details, creates embed with ID, name, and description, sends as ephemeral message
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_item
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for showing item details - calls AdminSystem.show_item()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### get_character_by_id
+- **File path**: `controller/characterController.py`
+- **What it does**: Get character by ID from database
+- **Return type**: Optional[Character]
+- **What is returned**: Character instance or None if not found
+
+### get_character_by_name
+- **File path**: `controller/characterController.py`
+- **What it does**: Get character by name (case-insensitive) - executes SELECT query with LOWER() function for case-insensitive comparison
+- **Return type**: Optional[Character]
+- **What is returned**: Character instance or None if not found
+
+### update_character_stat
+- **File path**: `controller/characterController.py`
+- **What it does**: Update a character's stat by adding the specified amount (negative = geri al); uses MAX(0, stat + amount) so value never goes below 0
+- **Return type**: bool
+- **What is returned**: True if successful, False otherwise
+
+### update_character_xp
+- **File path**: `controller/characterController.py`
+- **What it does**: Update a character's current_xp and total_xp by adding the specified amount (negative = geri al); uses MAX(0, ...) so values never go below 0
+- **Return type**: bool
+- **What is returned**: True if successful, False otherwise
+
+### get_user_by_id
+- **File path**: `controller/userController.py`
+- **What it does**: Get user by ID from database
+- **Return type**: Optional[User]
+- **What is returned**: User instance or None if not found
+
+### get_user_by_discord_id
+- **File path**: `controller/userController.py`
+- **What it does**: Get user by Discord ID (user_discord_id) from database
+- **Return type**: Optional[User]
+- **What is returned**: User instance or None if not found
+
+### upsert_user_character
+- **File path**: `controller/userController.py`
+- **What it does**: Link a Discord user to a character in users table - if row with user_discord_id exists, updates user_character_id; otherwise inserts new row
+- **Return type**: bool
+- **What is returned**: True if successful, False on error
+
+### show_race
+- **File path**: `system/adminSystem.py`
+- **What it does**: Show race details by name or ID (Admin only) - collects race identifier via dynamic input, finds race ID, gets race details including base stats, creates embed, sends as ephemeral message
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_class
+- **File path**: `system/adminSystem.py`
+- **What it does**: Show class details by name or ID (Admin only) - collects class identifier via dynamic input, finds class ID, gets class details, creates embed, sends as ephemeral message
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_skill
+- **File path**: `system/adminSystem.py`
+- **What it does**: Show skill details by name or ID (Admin only) - collects skill identifier via dynamic input, finds skill ID, gets skill details including min_version, max_version, xp, creates embed, sends as ephemeral message
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_zanaat
+- **File path**: `system/adminSystem.py`
+- **What it does**: Show zanaat details by name or ID (Admin only) - collects zanaat identifier via dynamic input, finds zanaat ID, gets zanaat details, creates embed, sends as ephemeral message
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_character
+- **File path**: `system/adminSystem.py`
+- **What it does**: Show character details by name or ID (Admin only) - collects character identifier via dynamic input, finds character ID, gets character details including stats, race name, zanaat name, creates embed, sends as ephemeral message
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_user
+- **File path**: `system/adminSystem.py`
+- **What it does**: Show user details by ID (Admin only) - collects user identifier via dynamic input, finds user ID, gets user details including discord_id, character name, creates embed, sends as ephemeral message
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### give_character_reward
+- **File path**: `system/adminSystem.py`
+- **What it does**: Give or take XP/stat (Admin only) - collects character (name or ID), reward type and amount (positive = add, negative = take away); updates character stat or XP (controller clamps to 0), shows "Ödül Verildi" or "Değer Düşürüldü" embed
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### admin_character_inventory
+- **File path**: `system/adminSystem.py`
+- **What it does**: Give item to a character or remove item from character's inventory (Admin only); takes action (give/remove), character identifier (name or ID), item identifier (name or ID), amount (default 1); resolves character and item, then calls character_envanter_controller.add_item or remove_item, sends success or error message
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_race
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for showing race details - calls AdminSystem.show_race()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_class
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for showing class details - calls AdminSystem.show_class()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_skill
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for showing skill details - calls AdminSystem.show_skill()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_zanaat
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for showing zanaat details - calls AdminSystem.show_zanaat()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_character
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for showing character details - calls AdminSystem.show_character()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### show_user
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for showing user details - calls AdminSystem.show_user()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### give_character_reward
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for giving character reward - calls AdminSystem.give_character_reward()
+- **Return type**: None (async function)
+- **What is returned**: None
+
+### admin_character_inventory
+- **File path**: `cogs/adminCog.py`
+- **What it does**: Slash command handler for admin envanter - takes action (Ver/Sil), character, item, amount; calls AdminSystem.admin_character_inventory()
+- **Return type**: None (async function)
+- **What is returned**: None
